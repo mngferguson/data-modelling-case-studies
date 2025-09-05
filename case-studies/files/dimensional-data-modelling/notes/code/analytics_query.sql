@@ -1,7 +1,7 @@
-select player_name,
+SELECT player_name,
   (seasons[cardinality(seasons)]::season_stats).pts /
-    case when (seasons[1]::season_stats).pts = 0 then 1
-    else (seasons[1]::season_stats).pts end
-      as ratio_last_to_first
-  from players
-  where current_season = 2001;
+    CASE WHEN (seasons[1]::season_stats).pts = 0 THEN 1
+    ELSE (seasons[1]::season_stats).pts END
+      AS ratio_last_to_first
+  FROM players
+  WHERE current_season = 2001;

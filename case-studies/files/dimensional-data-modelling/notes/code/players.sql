@@ -1,4 +1,4 @@
-create type season_stats as (
+CREATE TYPE season_stats AS (
   season INTEGER,
   pts REAL,
   ast REAL,
@@ -6,9 +6,9 @@ create type season_stats as (
   weight INTEGER,
 );
 
-create type scoring_class as ENUM ('bad', 'average', 'good', 'star');
+CREATE TYPE scoring_class AS ENUM ('bad', 'average', 'good', 'star');
 
-create table players (
+CREATE TABLE players (
   player_name TEXT,
   height TEXT,
   college TEXT,

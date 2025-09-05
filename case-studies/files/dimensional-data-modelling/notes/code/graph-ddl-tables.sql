@@ -1,20 +1,20 @@
-create type vertex as enum('player', 'team', 'game');
+CREATE TYPE vertex AS ENUM('player', 'team', 'game');
 
-create table vertices (
+CREATE TABLE vertices (
   identifier TEXT,
   type vertex,
   properties JSON,
   PRIMARY KEY (identifier, type)
 );
 
-create type edge as
+CREATE TYPE edge AS
   enum ('plays_against',
         'shares_team',
         'plays_in',
         'plays_on'
     );
 
-create table edges (
+CREATE TABLE edges (
   subject_id TEXT,
   subject_type vertex,
   object_id TEXT,

@@ -1,13 +1,13 @@
-with teams_deduped as(
-  select
+WITH teams_deduped AS (
+  SELECT
     *,
-    row_number() over(partition by team_id) as row_num
-  from teams
+    ROW_NUMBER() OVER(PARTITION BY team_id) AS row_num
+  FROM teams
 )
 
-select
-  team_id as id,
-  'team'::vertex as type,
+SELECT
+  team_id AS id,
+  'team'::vertex AS type,
   json_build_object(
     'abbreviation', abbreviation,
     'nickname', nickname,
@@ -15,5 +15,5 @@ select
     'arena', arena,
     'year_founded', yearfounded
   )
-from teams_deduped
-where row_num = 1
+FROM teams_deduped
+WHERE row_num = 1

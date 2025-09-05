@@ -1,35 +1,35 @@
-with start_streak as (
-  select
+WITH start_streak AS (
+  SELECT
     player_name,
     current_season,
     scoring_class,
-    lag(scoring_class, 1) over (partition by player_name order by current_season) <> scoring_class
-    or lag(scoring_class, 1) over (partition by player_name order by current_season) is null as mark_change
-  from players
+    LAG(scoring_class, 1) OVER (PARTITION BY player_name ORDER BY current_season) <> scoring_class
+    OR LAG(scoring_class, 1) OVER (PARTITION BY player_name ORDER BY current_season) IS NULL AS mark_change
+  FROM players
 ),
-streak_found as (
-  select
+streak_found AS (
+  SELECT
     player_name,
     scoring_class,
     current_season,
-    sum(case when mark_change then 1 else 0 end)
-      over (partition by player_name order by current_season) as streak_marker
-  from start_streak
+    SUM(CASE WHEN mark_change THEN 1 ELSE 0 END)
+      OVER (PARTITION BY player_name ORDER BY current_season) AS streak_marker
+  FROM start_streak
 ),
-aggregated as (
-  select
+aggregated AS (
+  SELECT
     player_name,
     scoring_class,
     streak_marker,
-    min(current_season) as start_date,
-    max(current_season) as end_date
-  from streak_found
-  group by player_name, scoring_class, streak_marker
+    MIN(current_season) AS start_date,
+    MAX(current_season) AS end_date
+  FROM streak_found
+  GROUP BY player_name, scoring_class, streak_marker
 )
 
-select
+SELECT
   player_name,
   scoring_class,
   start_date,
   end_date
-from aggregated
+FROM aggregated

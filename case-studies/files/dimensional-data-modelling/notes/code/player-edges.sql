@@ -1,35 +1,35 @@
-with deduplicated as (
-  select *, row_number() over (partition by player_id, game_id) as row_num
-  from game_details
+WITH deduplicated AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY player_id, game_id) AS row_num
+  FROM game_details
 ),
-filtered as (
-  select * from deduplicated
-  where row_num = 1
+filtered AS (
+  SELECT * FROM deduplicated
+  WHERE row_num = 1
 ),
-aggregated as (
-  select
+aggregated AS (
+  SELECT
     fl.player_id,
     fl.player_name,
     fr.player_id,
     fr.player_name,
-    case when fl.team_abbreviation = fr.team_abbreviation
-      then 'shares_team'::edge
-    else 'plays_against'::edge end,
-    count(1) as num_games,
-    sum(fl.pts) as left_points,
-    sum(fr.pts) as right_points
-  from filtered fl
-    join filtered fr
-      on fl.game_id = fr.game_id
-      and fl.player_name <> fr.player_name
-  where fl.player_id > fr.player_id
-  group by
+    CASE WHEN fl.team_abbreviation = fr.team_abbreviation
+      THEN 'shares_team'::edge
+    ELSE 'plays_against'::edge END,
+    count(1) AS num_games,
+    sum(fl.pts) AS left_points,
+    sum(fr.pts) AS right_points
+  FROM filtered fl
+    JOIN filtered fr
+      ON fl.game_id = fr.game_id
+      AND fl.player_name <> fr.player_name
+  WHERE fl.player_id > fr.player_id
+  GROUP by
     fl.player_id,
     fl.player_name,
     fr.player_id,
     fr.player_name,
-    case when fl.team_abbreviation = fr.team_abbreviation
-      then 'shares_team'::edge
-    else 'plays_against'::edge end
+    CASE WHEN fl.team_abbreviation = fr.team_abbreviation
+      THEN 'shares_team'::edge
+    ELSE 'plays_against'::edge END
 )
-select * from aggregated
+SELECT * FROM aggregated

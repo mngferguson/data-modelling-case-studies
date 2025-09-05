@@ -4,7 +4,7 @@ Personal notes surrounding basic examples of data modelling practices.
 
 Table of Contents:
 
-Dimensional Data Modelling
+[Dimensional Data Modelling](https://github.com/mngferguson/data-modelling-case-studies/tree/main/case-studies/files/dimensional-data-modelling)
 * Complex Data Types & Cumulation
 * SCDs
 * Graph Data Modelling
