@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:14
+    restart: on-failure
+    container_name: ${docker_container}
+    env_file:
+      - .env
+    environment:
+      - postgres_db=${postgres_schema}
+      - postgres_user=${postgres_user}
+      - postgres_password=${postgres_password}
+    ports:
+      - "${host_port}:5432"
+    volumes:
+      - ./:/bootcamp/
+      - ./data.dump:/docker-entrypoint-initdb.d/data.dump
+      - ./scripts/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh
+      - postgres-data:/var/lib/postgresql/data
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: on-failure
+    container_name: pgadmin
+    environment:
+      - pgadmin_default_email=${pgadmin_email}
+      - pgadmin_default_password=${pgadmin_password}
+    ports:
+      - "${pgadmin_port}:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+volumes:
+  postgres-data:
+  pgadmin-data:
